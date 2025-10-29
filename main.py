@@ -25,7 +25,7 @@ from rag_chain import answer_with_chain
 def run_chat_loop():
     """Runs the interactive chat session."""
     print("\n" + "=" * 60)
-    print("🤖 Starting interactive maritime inspection assistant.")
+    print(" Starting interactive maritime inspection assistant.")
     print("     Type 'exit', 'quit', or press Enter on an empty line to end.")
     print("-" * 60)
 
@@ -56,14 +56,14 @@ def run_chat_loop():
 
 
             if images_found_in_context:
-                print("\n📸 Referenced images in retrieved context:")
+                print("\n Referenced images in retrieved context:")
                 if IPYTHON_AVAILABLE:
                     for ip in images_found_in_context:
                         try:
                             print(f"   Displaying: {ip}")
                             display(Image(filename=ip, width=400)) # Adjust width as needed
                         except Exception as e:
-                            print(f"   ❌ Error displaying image {ip}: {e}")
+                            print(f"    Error displaying image {ip}: {e}")
                 else:
                     for ip in images_found_in_context:
                          print(f"   - Image at: {ip}") # Print path if IPython not available
@@ -133,4 +133,4 @@ if __name__ == "__main__":
         # Start the chat loop only if retriever is ready
         run_chat_loop()
     else:
-        print("\n❌ Failed to initialize retriever. Cannot start chat loop. Please check errors.")
+        print("\n Failed to initialize retriever. Cannot start chat loop. Please check errors.")
