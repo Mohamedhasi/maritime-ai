@@ -1,0 +1,28 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# Generated database/index files
+db/
+*.pkl
+
+# Generated images
+images/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE/Editor specific (optional)
+.vscode/
+.idea/
+
+# Other common ignores (optional)
+*.log
+*.swp
+*~
