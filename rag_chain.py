@@ -118,7 +118,7 @@ def prepare_multimodal_messages(inputs: Dict[str, Any]) -> List[BaseMessage]:
                         })
                         image_count += 1
                 except Exception as e:
-                    print(f"    ⚠️ Warning: Could not load/process image {path}: {e}")
+                    print(f"     Warning: Could not load/process image {path}: {e}")
                     # Add error placeholder text instead of image data
                     context_content_parts.append({"type": "text", "text": f"[Error loading image: {path}]"})
             else: # Text chunk
@@ -182,7 +182,7 @@ chain_with_history = RunnableWithMessageHistory(
 # --- Function to Run the Chain ---
 def answer_with_chain(question: str, session_id: str = "main_session") -> Tuple[str, List[LCDocument]]:
     """Runs the conversational RAG chain and returns answer string + retrieved context docs."""
-    print(f"\n🧠 Invoking RAG chain for session '{session_id}'...")
+    print(f"\n Invoking RAG chain for session '{session_id}'...")
     start_time = time.time()
 
     # Invoke the chain. It expects {"input": question} and handles history internally.
@@ -204,4 +204,4 @@ def answer_with_chain(question: str, session_id: str = "main_session") -> Tuple[
 
     return answer, context_docs
 
-print("✅ RAG Chain module loaded and ready.")
+print(" RAG Chain module loaded and ready.")
