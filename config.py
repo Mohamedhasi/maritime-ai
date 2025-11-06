@@ -12,8 +12,8 @@ load_dotenv()
 # --- API Keys & Paths ---
 GOOGLE_API_KEY = os.getenv("GEMINI_API_KEY")
 if not GOOGLE_API_KEY:
-    raise RuntimeError("❌ Set GEMINI_API_KEY in .env before running")
-print("🔑 Google API Key loaded.")
+    raise RuntimeError(" Set GEMINI_API_KEY in .env before running")
+print(" Google API Key loaded.")
 
 # Paths to external tools (provide defaults or load from .env)
 POPPLER_PATH = os.getenv("POPPLER_PATH") # Let pdf2image find it if None
@@ -23,15 +23,15 @@ TESSERACT_PATH = os.getenv("TESSERACT_PATH") # Let pytesseract find it if None
 if TESSERACT_PATH and os.path.exists(TESSERACT_PATH):
     # This is often needed for pytesseract on Windows
     # If using pytesseract directly, might need: pytesseract.pytesseract.tesseract_cmd = TESSERACT_PATH
-    print(f"🔧 Tesseract path set: {TESSERACT_PATH}")
+    print(f" Tesseract path set: {TESSERACT_PATH}")
 else:
-    print("⚠️ Tesseract path not set in .env or invalid, relying on system PATH.")
+    print(" Tesseract path not set in .env or invalid, relying on system PATH.")
 
 # Note: POPPLER_PATH is passed directly to convert_from_path, no env var needed usually.
 if POPPLER_PATH and os.path.exists(POPPLER_PATH):
-     print(f"🔧 Poppler path set: {POPPLER_PATH}")
+     print(f" Poppler path set: {POPPLER_PATH}")
 else:
-     print("⚠️ Poppler path not set in .env or invalid, relying on system PATH.")
+     print(" Poppler path not set in .env or invalid, relying on system PATH.")
 
 
 # --- Project Directories ---
@@ -46,7 +46,7 @@ DOCS_DIR.mkdir(parents=True, exist_ok=True)
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 DB_DIR.mkdir(parents=True, exist_ok=True)
 CHROMA_DIR.mkdir(parents=True, exist_ok=True)
-print(f"📂 Project directories ensured: Docs={DOCS_DIR}, Images={IMAGES_DIR}, DB={CHROMA_DIR}")
+print(f" Project directories ensured: Docs={DOCS_DIR}, Images={IMAGES_DIR}, DB={CHROMA_DIR}")
 
 # --- LLM Initialization ---
 # Use the model name confirmed to work (vision capable)
@@ -57,18 +57,18 @@ try:
         temperature=0.2,
         google_api_key=GOOGLE_API_KEY
     )
-    print(f"✅ LLM initialized with model: {LLM_MODEL_NAME}")
+    print(f" LLM initialized with model: {LLM_MODEL_NAME}")
 except Exception as e:
-    print(f"❌ Failed to initialize LLM: {e}")
+    print(f" Failed to initialize LLM: {e}")
     raise
 
 # --- Embedding Model ---
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
-print(f"📊 Using embedding model: {EMBEDDING_MODEL_NAME}")
+print(f" Using embedding model: {EMBEDDING_MODEL_NAME}")
 
 # --- Reranker Model ---
 RERANKER_MODEL_NAME = 'cross-encoder/ms-marco-MiniLM-L-6-v2'
-print(f"🔍 Using reranker model: {RERANKER_MODEL_NAME}")
+print(f" Using reranker model: {RERANKER_MODEL_NAME}")
 
 # --- Other Constants ---
 SUPPORTED_EXTENSIONS = [".pdf", ".docx", ".xlsx", ".txt"]
@@ -77,4 +77,4 @@ CHUNK_OVERLAP = 200
 # Timeout for OCR processing in seconds
 OCR_TIMEOUT = 120 # Increased timeout
 
-print("✅ Configuration loaded successfully.")
+print(" Configuration loaded successfully.")

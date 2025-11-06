@@ -9,7 +9,7 @@ try:
     IPYTHON_AVAILABLE = True
 except ImportError:
     IPYTHON_AVAILABLE = False
-    print("⚠️ IPython not available. Images will not be displayed inline.")
+    print(" IPython not available. Images will not be displayed inline.")
 
 # Import project functions and variables
 from config import CHROMA_DIR, DOCS_DIR # Use config variables
@@ -25,7 +25,7 @@ from rag_chain import answer_with_chain
 def run_chat_loop():
     """Runs the interactive chat session."""
     print("\n" + "=" * 60)
-    print("🤖 Starting interactive maritime inspection assistant.")
+    print(" Starting interactive maritime inspection assistant.")
     print("     Type 'exit', 'quit', or press Enter on an empty line to end.")
     print("-" * 60)
 
@@ -34,15 +34,15 @@ def run_chat_loop():
 
     while True:
         try:
-            q = input("\n🧑 You: ")
+            q = input("\n You: ")
             if q.strip().lower() in ("exit", "quit", ""):
-                print("\n👋 Ending session. Goodbye!")
+                print("\n Ending session. Goodbye!")
                 break
 
             # Call the main chain function
             ans, docs = answer_with_chain(q, session_id=session_id)
 
-            print("\n🤖 Assistant:\n", ans)
+            print("\n Assistant:\n", ans)
 
             # --- Image Display Logic ---
             images_found_in_context = []
@@ -56,30 +56,30 @@ def run_chat_loop():
 
 
             if images_found_in_context:
-                print("\n📸 Referenced images in retrieved context:")
+                print("\n Referenced images in retrieved context:")
                 if IPYTHON_AVAILABLE:
                     for ip in images_found_in_context:
                         try:
                             print(f"   Displaying: {ip}")
                             display(Image(filename=ip, width=400)) # Adjust width as needed
                         except Exception as e:
-                            print(f"   ❌ Error displaying image {ip}: {e}")
+                            print(f"    Error displaying image {ip}: {e}")
                 else:
                     for ip in images_found_in_context:
                          print(f"   - Image at: {ip}") # Print path if IPython not available
             # --- End Image Display ---
 
-            print(f"\n📚 Sources retrieved for context: {len(docs)} documents")
+            print(f"\n Sources retrieved for context: {len(docs)} documents")
             # Optional: Print source filenames
             # if docs:
             #     sources = sorted(list(set(d.metadata.get("source", "Unknown") for d in docs)))
             #     print(f"   Sources: {', '.join(sources)}")
 
         except KeyboardInterrupt: # Allow Ctrl+C to exit gracefully
-             print("\n👋 Exiting due to interrupt.")
+             print("\n Exiting due to interrupt.")
              break
         except Exception as e:
-            print(f"\n❌ An error occurred in the chat loop: {e}")
+            print(f"\n An error occurred in the chat loop: {e}")
             import traceback
             traceback.print_exc() # Show full error for debugging
 
@@ -100,7 +100,7 @@ if __name__ == "__main__":
     )
 
     if not index_exists:
-        print("\n⚠️ Index files not found. Running the full ingestion pipeline...")
+        print("\n Index files not found. Running the full ingestion pipeline...")
         print("-" * 60)
         start_ingest_time = time.time()
 
@@ -108,21 +108,21 @@ if __name__ == "__main__":
         raw_docs = load_all_documents(docs_path=DOCS_DIR) # Use path from config
 
         if not raw_docs:
-             print("❌ No documents loaded. Exiting.")
+             print(" No documents loaded. Exiting.")
              exit()
 
         # 2. Prepare for indexing (split, caption)
         index_texts, index_metadatas = prepare_documents_for_indexing(raw_docs)
 
         if not index_texts:
-             print("❌ No content prepared for indexing after processing documents. Exiting.")
+             print(" No content prepared for indexing after processing documents. Exiting.")
              exit()
 
         # 3. Create and save indexes (Chroma + BM25 + Corpus)
         vector_db, bm25 = create_indexes(index_texts, index_metadatas, persist_dir=chroma_persist_dir)
 
         end_ingest_time = time.time()
-        print(f"\n✅ Ingestion pipeline completed in {end_ingest_time - start_ingest_time:.2f} seconds.")
+        print(f"\n Ingestion pipeline completed in {end_ingest_time - start_ingest_time:.2f} seconds.")
         print("-" * 60)
         # Initialization will happen below
 
@@ -133,4 +133,4 @@ if __name__ == "__main__":
         # Start the chat loop only if retriever is ready
         run_chat_loop()
     else:
-        print("\n❌ Failed to initialize retriever. Cannot start chat loop. Please check errors.")
+        print("\n Failed to initialize retriever. Cannot start chat loop. Please check errors.")

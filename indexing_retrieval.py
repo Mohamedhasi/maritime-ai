@@ -29,7 +29,7 @@ CORPUS_PATH = DB_DIR / "corpus_data.pkl" # To save texts/metadatas
 def caption_image_with_gemini(image_path: str, max_tokens=256) -> str:
     """Captions an image using the pre-initialized LLM (from config)."""
     if not os.path.exists(image_path):
-        print(f"  ⚠️ Image not found for captioning: {image_path}")
+        print(f"   Image not found for captioning: {image_path}")
         return "Image not found"
 
     # print(f"  > Captioning image: {Path(image_path).name}") # Verbose logging
@@ -51,7 +51,7 @@ def caption_image_with_gemini(image_path: str, max_tokens=256) -> str:
         return text.strip()
 
     except Exception as e:
-        print(f"  ❌ Captioning failed for {image_path}: {e}")
+        print(f"   Captioning failed for {image_path}: {e}")
         # Log the exception details if needed
         # import traceback
         # traceback.print_exc()
@@ -61,7 +61,7 @@ def caption_image_with_gemini(image_path: str, max_tokens=256) -> str:
 # --- Content Preparation ---
 def prepare_documents_for_indexing(all_docs: List[Document]) -> Tuple[List[str], List[Dict[str, Any]]]:
     """Splits text, captions images, and prepares lists for indexing."""
-    print("\n✨ Preparing documents for indexing...")
+    print("\n Preparing documents for indexing...")
     splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
 
     # Separate based on 'type' metadata added during loading
@@ -94,7 +94,7 @@ def prepare_documents_for_indexing(all_docs: List[Document]) -> Tuple[List[str],
                  })
                  time.sleep(1.1) # Increased delay for safety with API limits
             else:
-                 print(f"  ⚠️ Skipping image doc with missing or invalid path: {img_path}")
+                 print(f"   Skipping image doc with missing or invalid path: {img_path}")
         end_caption_time = time.time()
         print(f"  > Finished generating {len(captions_data)} captions in {end_caption_time - start_caption_time:.2f} seconds.")
     else:
@@ -123,13 +123,13 @@ def prepare_documents_for_indexing(all_docs: List[Document]) -> Tuple[List[str],
         index_texts.append(text)
         index_metadatas.append(meta)
 
-    print(f"✅ Prepared {len(index_texts)} total items (texts + captions) for indexing.")
+    print(f" Prepared {len(index_texts)} total items (texts + captions) for indexing.")
     return index_texts, index_metadatas
 
 # --- Indexing ---
 def create_indexes(texts: List[str], metadatas: List[Dict[str, Any]], persist_dir: str = str(CHROMA_DIR)):
     """Creates and persists ChromaDB and BM25 index."""
-    print("\n💾 Creating and saving indexes...")
+    print("\n Creating and saving indexes...")
     vector_db = None
     bm25 = None
 
@@ -145,9 +145,9 @@ def create_indexes(texts: List[str], metadatas: List[Dict[str, Any]], persist_di
             metadatas=metadatas,
             persist_directory=persist_dir
         )
-        print(f"    ✅ ChromaDB created and persisted successfully ({vector_db._collection.count()} items).")
+        print(f"     ChromaDB created and persisted successfully ({vector_db._collection.count()} items).")
     except Exception as e:
-        print(f"  ❌ Failed to create ChromaDB: {e}")
+        print(f"   Failed to create ChromaDB: {e}")
         # Consider re-raising the exception if this is critical
         # raise
 
@@ -161,14 +161,14 @@ def create_indexes(texts: List[str], metadatas: List[Dict[str, Any]], persist_di
         with open(BM25_PATH, "wb") as f_bm25, open(CORPUS_PATH, "wb") as f_corpus:
              pickle.dump(bm25, f_bm25)
              pickle.dump({"texts": texts, "metadatas": metadatas}, f_corpus)
-        print(f"    ✅ BM25 index prepared and saved to {BM25_PATH}")
-        print(f"    ✅ Corpus data saved to {CORPUS_PATH}")
+        print(f"     BM25 index prepared and saved to {BM25_PATH}")
+        print(f"     Corpus data saved to {CORPUS_PATH}")
     except Exception as e:
-        print(f"  ❌ Failed to prepare/save BM25 or corpus: {e}")
+        print(f"   Failed to prepare/save BM25 or corpus: {e}")
         # Consider re-raising
         # raise
 
-    print("✅ Index creation finished.")
+    print(" Index creation finished.")
     return vector_db, bm25
 
 # --- Retrieval ---
@@ -193,14 +193,14 @@ def initialize_retriever(chroma_dir: str = str(CHROMA_DIR)):
                    corpus_data = pickle.load(f)
                    corpus_texts = corpus_data["texts"]
                    corpus_metadatas = corpus_data["metadatas"]
-                   print(f"    ✅ Corpus data loaded ({len(corpus_texts)} items).")
+                   print(f"     Corpus data loaded ({len(corpus_texts)} items).")
          else:
-              print(f"  ❌ Corpus data file not found at {CORPUS_PATH}. Cannot initialize BM25 or perform lookups.")
+              print(f"   Corpus data file not found at {CORPUS_PATH}. Cannot initialize BM25 or perform lookups.")
               corpus_texts = []
               corpus_metadatas = []
               success = False # BM25 depends on this
     except Exception as e:
-         print(f"  ❌ Failed to load corpus data: {e}")
+         print(f"   Failed to load corpus data: {e}")
          success = False
 
     # Load ChromaDB
@@ -212,15 +212,15 @@ def initialize_retriever(chroma_dir: str = str(CHROMA_DIR)):
             # Verify collection count matches loaded corpus
             chroma_count = vector_db_client._collection.count()
             if chroma_count == len(corpus_texts):
-                 print(f"    ✅ ChromaDB loaded ({chroma_count} items).")
+                 print(f"     ChromaDB loaded ({chroma_count} items).")
             else:
-                 print(f"    ⚠️ Warning: ChromaDB count ({chroma_count}) differs from loaded corpus ({len(corpus_texts)}). Index might be inconsistent.")
+                 print(f"     Warning: ChromaDB count ({chroma_count}) differs from loaded corpus ({len(corpus_texts)}). Index might be inconsistent.")
                  # Decide how to handle inconsistency - perhaps rebuild? For now, continue.
         else:
-             print(f"  ❌ ChromaDB persistence directory not found or invalid at {chroma_dir}.")
+             print(f"   ChromaDB persistence directory not found or invalid at {chroma_dir}.")
              success = False
     except Exception as e:
-        print(f"  ❌ Failed to load ChromaDB: {e}")
+        print(f"   Failed to load ChromaDB: {e}")
         success = False
 
     # Load BM25 Index
@@ -230,21 +230,21 @@ def initialize_retriever(chroma_dir: str = str(CHROMA_DIR)):
                    print(f"  > Loading BM25 index from {BM25_PATH}...")
                    with open(BM25_PATH, "rb") as f:
                         bm25_index = pickle.load(f)
-                   print("    ✅ BM25 index loaded.")
+                   print("     BM25 index loaded.")
               except Exception as e:
-                   print(f"  ❌ Failed to load BM25 index: {e}")
+                   print(f"   Failed to load BM25 index: {e}")
                    success = False
          elif corpus_texts: # If corpus loaded but no saved index, try re-initializing
-             print("  ⚠️ BM25 index file not found, re-initializing from loaded corpus...")
+             print("   BM25 index file not found, re-initializing from loaded corpus...")
              try:
                  tokenized_corpus = [doc.lower().split() for doc in corpus_texts]
                  bm25_index = BM25Okapi(tokenized_corpus)
-                 print("    ✅ BM25 index re-initialized.")
+                 print("     BM25 index re-initialized.")
              except Exception as e:
-                 print(f"    ❌ Failed to re-initialize BM25: {e}")
+                 print(f"     Failed to re-initialize BM25: {e}")
                  success = False
          else:
-             print("  ❌ Cannot load or initialize BM25 index: BM25 file and corpus data missing.")
+             print("   Cannot load or initialize BM25 index: BM25 file and corpus data missing.")
              success = False
 
 
@@ -255,16 +255,16 @@ def initialize_retriever(chroma_dir: str = str(CHROMA_DIR)):
             # Ensure transformers library is installed (`pip install transformers`)
             # SentenceTransformers library usually handles this dependency.
             cross_encoder_model = CrossEncoder(RERANKER_MODEL_NAME)
-            print("    ✅ CrossEncoder loaded.")
+            print("     CrossEncoder loaded.")
         except Exception as e:
-            print(f"  ❌ Failed to load CrossEncoder: {e}")
+            print(f"   Failed to load CrossEncoder: {e}")
             print("     Make sure 'sentence-transformers' and its dependencies are installed correctly.")
             success = False
 
     if success:
-        print("✅ Retriever initialization finished successfully.")
+        print(" Retriever initialization finished successfully.")
     else:
-        print("❌ Retriever initialization failed. Check previous errors.")
+        print(" Retriever initialization failed. Check previous errors.")
 
     return success # Return status
 
@@ -272,10 +272,10 @@ def initialize_retriever(chroma_dir: str = str(CHROMA_DIR)):
 def hybrid_retrieve(query: str, top_k: int = 8) -> List[Dict[str, Any]]:
     """Performs hybrid search (BM25 + Chroma) and reranks with CrossEncoder."""
     if not vector_db_client or not bm25_index or not cross_encoder_model or not corpus_texts:
-        print("  ⚠️ Retriever components not fully initialized. Attempting initialization...")
+        print("   Retriever components not fully initialized. Attempting initialization...")
         initialized = initialize_retriever()
         if not initialized:
-             print("  ❌ Retrieval failed due to initialization errors.")
+             print("   Retrieval failed due to initialization errors.")
              return []
 
     print(f"\n🔍 Retrieving documents for query: '{query}'")
@@ -289,7 +289,7 @@ def hybrid_retrieve(query: str, top_k: int = 8) -> List[Dict[str, Any]]:
         top_bm25_indices = sorted(range(len(bm25_scores)), key=lambda i: bm25_scores[i], reverse=True)[:top_k]
         print(f"  > BM25 retrieved {len(top_bm25_indices)} candidates.")
     except Exception as e:
-        print(f"  ❌ Error during BM25 retrieval: {e}")
+        print(f"   Error during BM25 retrieval: {e}")
         top_bm25_indices = []
 
     # 2. Dense Retrieval (Chroma)
@@ -301,7 +301,7 @@ def hybrid_retrieve(query: str, top_k: int = 8) -> List[Dict[str, Any]]:
         top_dense_indices = list(dense_indices_map.keys())
         print(f"  > Chroma retrieved {len(top_dense_indices)} candidates.")
     except Exception as e:
-        print(f"  ❌ Error during Chroma retrieval: {e}")
+        print(f"   Error during Chroma retrieval: {e}")
         top_dense_indices = []
 
     # 3. Combine and Deduplicate Candidate Indices
@@ -327,7 +327,7 @@ def hybrid_retrieve(query: str, top_k: int = 8) -> List[Dict[str, Any]]:
         final_indices = [idx for idx, score in reranked_scored_indices[:top_k]]
         print(f"    > Reranking complete. Top {len(final_indices)} selected.")
     except Exception as e:
-        print(f"  ❌ Error during reranking: {e}")
+        print(f"   Error during reranking: {e}")
         # Fallback: return combined results without reranking? Or just BM25?
         # For simplicity, return empty on rerank error. Could be more robust.
         return []
@@ -349,5 +349,5 @@ def hybrid_retrieve(query: str, top_k: int = 8) -> List[Dict[str, Any]]:
          })
 
     end_time = time.time()
-    print(f"✅ Retrieval finished in {end_time - start_time:.2f} seconds. Returning {len(final_results)} documents.")
+    print(f" Retrieval finished in {end_time - start_time:.2f} seconds. Returning {len(final_results)} documents.")
     return final_results

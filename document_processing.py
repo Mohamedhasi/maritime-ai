@@ -35,7 +35,7 @@ def parse_with_unstructured(path: str) -> str:
         text = "\n".join([str(e) for e in elements if hasattr(e, 'text') or isinstance(e, str)])
         return text
     except Exception as e:
-        print(f"  ❌ [unstructured] failed for {Path(path).name}: {e}")
+        print(f"   [unstructured] failed for {Path(path).name}: {e}")
         return ""
 
 def parse_excel(path: str) -> str:
@@ -52,7 +52,7 @@ def parse_excel(path: str) -> str:
                 parts.append(" | ".join(map(str, row))) # Ensure all are strings
         return "\n".join(parts)
     except Exception as e:
-        print(f"  ❌ [excel] failed for {Path(path).name}: {e}")
+        print(f"   [excel] failed for {Path(path).name}: {e}")
         return ""
 
 def ocr_pdf_page(image) -> str:
@@ -71,7 +71,7 @@ def extract_images_from_pdf(path: str, output_dir: Path = IMAGES_DIR) -> List[Pa
     """Extract images from each PDF page and save as PNG."""
     saved_paths = []
     file_stem = Path(path).stem
-    print(f"  🖼️ Extracting images from {Path(path).name} to {output_dir}")
+    print(f"   Extracting images from {Path(path).name} to {output_dir}")
     try:
         # Pass poppler_path if specified in config
         poppler_kwargs = {'poppler_path': POPPLER_PATH} if POPPLER_PATH and os.path.exists(POPPLER_PATH) else {}
@@ -84,7 +84,7 @@ def extract_images_from_pdf(path: str, output_dir: Path = IMAGES_DIR) -> List[Pa
             saved_paths.append(img_path)
         print(f"    > Saved {len(saved_paths)} images.")
     except Exception as e:
-        print(f"  ❌ [extract_images] error for {Path(path).name}: {e}")
+        print(f"   [extract_images] error for {Path(path).name}: {e}")
     return saved_paths
 
 # --- Smart PDF Loading ---
@@ -102,12 +102,12 @@ def smart_load_pdf(file_path: str, timeout: int = OCR_TIMEOUT) -> Tuple[str, boo
         docs = loader.load()
         extracted_text = "\n".join([d.page_content for d in docs if d.page_content])
         if extracted_text.strip():
-            print(f"    ✅ Extracted text via PyPDF (digital).")
+            print(f"     Extracted text via PyPDF (digital).")
             text_content = extracted_text
             # No OCR needed or attempted
         else:
             # 2. Fallback to OCR via pdf2image + pytesseract
-            print(f"    ⚠️ No text via PyPDF, trying page-by-page OCR (timeout={timeout}s)...")
+            print(f"     No text via PyPDF, trying page-by-page OCR (timeout={timeout}s)...")
             ocr_attempted = True
             start_time = time.time()
             text_pages = []
@@ -125,17 +125,17 @@ def smart_load_pdf(file_path: str, timeout: int = OCR_TIMEOUT) -> Tuple[str, boo
                       text_pages.append(page_text)
                  text_content = "\n\n--- Page Separator ---\n\n".join(text_pages)
                  if text_content.strip():
-                      print(f"    ✅ OCR successful.")
+                      print(f"     OCR successful.")
                       used_ocr = True
                  else:
-                      print(f"    ⚠️ OCR completed but extracted no text.")
+                      print(f"     OCR completed but extracted no text.")
 
             except Exception as convert_err:
-                 print(f"    ❌ Error during pdf-to-image conversion: {convert_err}")
+                 print(f"     Error during pdf-to-image conversion: {convert_err}")
 
 
     except Exception as e:
-        print(f"  ❌ Error processing PDF {file_name}: {e}")
+        print(f"   Error processing PDF {file_name}: {e}")
         ocr_attempted = True # Mark OCR as likely needed if PyPDF fails badly
 
     # Return the extracted text and a flag indicating if OCR *successfully* produced text
@@ -146,7 +146,7 @@ def smart_load_pdf(file_path: str, timeout: int = OCR_TIMEOUT) -> Tuple[str, boo
 def load_all_documents(docs_path: Path = DOCS_DIR, images_output_path: Path = IMAGES_DIR) -> List[Document]:
     """Load all supported documents, handle OCR, extract images."""
     all_doc_objects = []
-    print(f"🚀 Starting document loading pipeline from: {docs_path}")
+    print(f" Starting document loading pipeline from: {docs_path}")
 
     files_to_process = list_supported_files(docs_path)
     if not files_to_process:
@@ -157,7 +157,7 @@ def load_all_documents(docs_path: Path = DOCS_DIR, images_output_path: Path = IM
         p_str = str(p)
         text = ""
         used_ocr = False
-        print(f"\n📄 Processing file: {p.name}")
+        print(f"\n Processing file: {p.name}")
 
         # Handle based on file type
         try:
@@ -168,7 +168,7 @@ def load_all_documents(docs_path: Path = DOCS_DIR, images_output_path: Path = IM
             elif p.suffix.lower() in [".docx", ".txt"]:
                 text = parse_with_unstructured(p_str)
             else:
-                print(f"  ⚠️ Skipping unsupported file type: {p.name}")
+                print(f"   Skipping unsupported file type: {p.name}")
                 continue
 
             # Create Document for text content
@@ -178,7 +178,7 @@ def load_all_documents(docs_path: Path = DOCS_DIR, images_output_path: Path = IM
                 all_doc_objects.append(Document(page_content=text, metadata=meta))
                 print(f"  > Added text document.")
             else:
-                print(f"  ⚠️ No text content extracted from {p.name}")
+                print(f"   No text content extracted from {p.name}")
 
             # Extract images ONLY if OCR was successfully used on a PDF
             if p.suffix.lower() == ".pdf" and used_ocr:
@@ -191,9 +191,9 @@ def load_all_documents(docs_path: Path = DOCS_DIR, images_output_path: Path = IM
                     all_doc_objects.append(Document(page_content=img_content, metadata=img_meta))
 
         except Exception as proc_err:
-            print(f"  ❌❌ Critical error processing {p.name}: {proc_err}")
+            print(f"   Critical error processing {p.name}: {proc_err}")
             # Decide whether to skip the file or halt execution
             continue # Skip this file
 
-    print(f"\n✅ Document loading pipeline finished. Total objects created (text + image placeholders): {len(all_doc_objects)}")
+    print(f"\n Document loading pipeline finished. Total objects created (text + image placeholders): {len(all_doc_objects)}")
     return all_doc_objects
