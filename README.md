@@ -35,11 +35,17 @@ This project implements a Retrieval-Augmented Generation (RAG) system capable of
     ```
 
 4.  **Install Python Packages:**
+
     ```bash
-    pip install -r requirements.txt
+    pip install -r requirements.lock
+    ```
+    Note: This project uses a requirements.lock file for reproducible installations. If you are a developer and need to modify the main dependencies in requirements.txt, you must regenerate the lock file. You can do this by installing pip-tools (pip install pip-tools) and running:
+    
+    ```bash
+    pip-compile requirements.txt -o requirements.lock
     ```
 
-5.  **Create `.env` File:**
+6.  **Create `.env` File:**
     * Create a file named `.env` in the project root.
     * Add your Google Gemini API key:
         ```env
@@ -52,7 +58,7 @@ This project implements a Retrieval-Augmented Generation (RAG) system capable of
         POPPLER_PATH="D:\\path\\to\\poppler\\bin"
         ```
 
-6.  **Add Documents:**
+7.  **Add Documents:**
     * Place your source documents (.pdf, .docx, .xlsx, .txt) into the `docs/` folder.
 
 ##  Running the Application
@@ -79,6 +85,7 @@ multi-modal-rag/
 ├── main.py               # Main application script, runs ingestion check & chat loop
 ├── rag_chain.py          # Defines the LCEL RAG chain and history management
 ├── requirements.txt      # Python package dependencies
+├── requirements.lock     # Auto-generated lock file with all dependencies (for installation)
 ├── docs/                 # Place your source documents here
 ├── db/                   # Stores ChromaDB, BM25 index, corpus data (!!! Ignored by git !!!)
 └── images/               # Stores images extracted from PDFs (!!! Ignored by git !!!)
