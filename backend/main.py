@@ -134,3 +134,14 @@ if __name__ == "__main__":
         run_chat_loop()
     else:
         print("\n Failed to initialize retriever. Cannot start chat loop. Please check errors.")
+
+
+
+
+
+
+
+#questions
+#List the mandatory pre-inspection checks for a vessel.#
+#Summarize the section on 'Ballast Water Management
+#What is the definition of a 'Non-Conformity'

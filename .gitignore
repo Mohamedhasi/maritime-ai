@@ -26,3 +26,17 @@ __pycache__/
 *.log
 *.swp
 *~
+
+# --- Dependencies ---
+node_modules/
+venv/
+__pycache__/
+
+# --- Generated Data (Don't push these) ---
+backend/db/
+backend/docs/images/
+*.pkl
+
+# --- Build Output ---
+frontend/build/
+dist/
