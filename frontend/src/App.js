@@ -35,11 +35,11 @@ function App() {
         session_id: sessionId
       });
 
-      // Backend returns { response: "text", sources: ["doc1", "doc2"] }
       const botResponse = { 
         sender: "bot", 
         text: response.data.response,
-        sources: response.data.sources || [] // Handle sources if they exist
+        sources: response.data.sources || [],
+        images: response.data.images || [] 
       };
       
       setMessages((prev) => [...prev, botResponse]);
@@ -52,6 +52,14 @@ function App() {
     }
   };
 
+  // Helper to reset chat
+  const clearHistory = () => {
+    setMessages([{ 
+      sender: "bot", 
+      text: "History cleared. How can I help you now?"
+    }]);
+  };
+
   return (
     <div className="app-container">
       {/* --- HEADER --- */}
@@ -61,7 +69,7 @@ function App() {
           <div className="header-subtitle">Ask questions about your documents with AI</div>
         </div>
         <div className="status-badge">
-          <span className="status-dot"></span> Ready • 25 docs
+          <span className="status-dot"></span> Ready
         </div>
       </header>
 
@@ -80,13 +88,30 @@ function App() {
 
           <div className="sidebar-section">
             <h3>Chat History</h3>
-            <button className="icon-btn" style={{width: '100%', textAlign: 'left', marginBottom: '10px'}}>
+            <button 
+              className="icon-btn" 
+              style={{width: '100%', textAlign: 'left', marginBottom: '10px'}}
+              onClick={clearHistory}
+            >
               🗑️ Clear History
             </button>
+            
+            {/* DYNAMIC HISTORY LIST */}
             <div className="history-list">
-              <div className="history-item">Q: brief about inspection...</div>
-              <div className="history-item">Q: how are you doing...</div>
-              <div className="history-item">Q: what is sire2.0...</div>
+              {messages
+                .filter(msg => msg.sender === "user") // Only show User questions
+                .map((msg, idx) => (
+                  <div key={idx} className="history-item" title={msg.text}>
+                    {/* Show first 25 chars of question */}
+                    Q: {msg.text.length > 25 ? msg.text.substring(0, 25) + "..." : msg.text}
+                  </div>
+                ))
+              }
+              {messages.filter(msg => msg.sender === "user").length === 0 && (
+                <div style={{color: '#888', fontSize: '0.85rem', fontStyle: 'italic', padding: '5px'}}>
+                  No questions yet...
+                </div>
+              )}
             </div>
           </div>
 
@@ -106,12 +131,51 @@ function App() {
             {messages.map((msg, idx) => (
               <div key={idx} className={`message-wrapper ${msg.sender}`}>
                 <div className="message-bubble">
-                  {/* Markdown Text */}
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>
                     {msg.text}
                   </ReactMarkdown>
 
-                  {/* Sources Section (Only for Bot) */}
+                  {/* --- IMAGE DISPLAY --- */}
+                  {msg.sender === "bot" && msg.images && msg.images.length > 0 && (
+                    <div style={{ marginTop: "15px", display: "flex", flexDirection: "column", gap: "15px" }}>
+                      {msg.images.map((imgObj, i) => (
+                        <div key={i} style={{ 
+                          border: "1px solid #445", 
+                          borderRadius: "8px", 
+                          overflow: "hidden", 
+                          backgroundColor: "#1e293b" 
+                        }}>
+                          <img 
+                            src={imgObj.data} 
+                            alt="Retrieved Context" 
+                            style={{ 
+                              width: "100%", 
+                              maxHeight: "300px",
+                              objectFit: "contain",
+                              cursor: "pointer",
+                              backgroundColor: "#000",
+                              display: "block"
+                            }} 
+                            onClick={() => window.open(imgObj.data, '_blank')} 
+                          />
+                          {imgObj.caption && (
+                            <div style={{ 
+                              padding: "8px 12px", 
+                              fontSize: "0.85rem", 
+                              color: "#e0e0e0", 
+                              borderTop: "1px solid #445",
+                              fontStyle: "italic",
+                              backgroundColor: "#2b3e50"
+                            }}>
+                              <strong>Analysis:</strong> {imgObj.caption}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Sources Section */}
                   {msg.sender === "bot" && msg.sources && msg.sources.length > 0 && (
                     <div className="sources-container">
                       <div className="sources-title">📚 Sources:</div>

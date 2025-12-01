@@ -36,7 +36,7 @@ def get_session_history(session_id: str) -> BaseChatMessageHistory:
     )
 
 # --- 2. Retriever Wrapper ---
-def retriever_lc_wrapper(query: str, k: int = 5) -> List[LCDocument]:
+def retriever_lc_wrapper(query: str, k: int = 10) -> List[LCDocument]:
     """Retrieves using hybrid_retrieve and converts results to LCDocuments."""
     print(f"  > Retrieving for query: '{query}'") # Debug print to see rephrased query
     hits = hybrid_retrieve(query, top_k=k)
