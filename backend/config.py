@@ -55,7 +55,8 @@ try:
     llm = ChatGoogleGenerativeAI(
         model=LLM_MODEL_NAME,
         temperature=0.2,
-        google_api_key=GOOGLE_API_KEY
+        google_api_key=GOOGLE_API_KEY,
+        max_output_tokens=256
     )
     print(f" LLM initialized with model: {LLM_MODEL_NAME}")
 except Exception as e:

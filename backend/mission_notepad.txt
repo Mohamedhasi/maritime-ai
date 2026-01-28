@@ -1,0 +1,85 @@
+
+==============================
+DATE: 2026-01-24 14:46:01
+TYPE: Checklist/Note
+==============================
+Based on the provided documents, here's a checklist related to the bow area:
+
+*   **Photograph comparison:** Was photograph no.1, bow area from dead ahead, representative of the condition as seen onboard at the time of the inspection and, if so, was it free of any areas for concern? (Source: SIRE 2.0 Question Library - Question Programming Attributes - Version 2.0 (January 2023).xlsx)
+*   **BLS (Bow Loading System) checks:**
+    *   BLS coupler valve tightness tests before each loading operation.
+    *   Coupler and inboard valve closing-time checks.
+    *   BLS operator console alarm and indicators tests.
+    *   Other test requirements.
+    *   The BLS area was not free of oil.
+    *   Arrangements for draining the manifold room were inadequate.
+    *   The controls, alarms and/or indicators of the forward BLS operator console were defective in any respect.
+    *   Where fitted, there was no means of monitoring and verifying the status of the pressure relief arrangements.
+    *   Access doors to the bow loading area were not self-closing or were lashed open.
+    *   The audible and/or visible alarms for the air lock doors to the bow loading area were defective in any
+    *   Appropriate railing and securing wires for use when the door is used as a working platform.
+    *   A detachable rail installed across the opening when the door is open. (Source: question.pdf)
+*   **Bridge or bow control station instrumentation and control systems checklist:** Is there a checklist for bridge or bow control station instrumentation and control systems and has it been correctly completed? (Source: SIRE 2.0 to VIQ7 - Comparative Analysis - Version 1.0 (January 2022).xlsx)
+*   **Company procedures:** Were the Master and officers familiar with the company procedures, including appropriate arrival checklists, detailing the necessary checks and actions to be carried out when approaching an offshore terminal prior to DP and/or bow loading operations, and had these procedures been complied with? (Source: SIRE 2.0 to VIQ7 - Comparative Analysis - Version 1.0 (January 2022).xlsx)
+
+==============================
+DATE: 2026-01-25 17:26:48
+TYPE: Checklist / Note
+==============================
+Here's a safety checklist for enclosed space entry, based on the provided documents:
+
+*   **Permit:** An enclosed space entry permit should be issued by the Master or the nominated Responsible Person and completed by the personnel who are to enter the space before they enter (question 1.pdf).
+*   **Risk Assessment:** A Competent Person, designated by the company’s SMS, should conduct a preliminary risk assessment to identify the potential hazards and appropriate safeguards. This should take into account previous cargoes carried, the ventilation, structure, coating type and other relevant factors (question 1.pdf).
+*   **Gas Detection:** Persons entering enclosed spaces should be provided with calibrated and tested multi-gas detectors that monitor the levels of oxygen, carbon monoxide and other gases as appropriate (question 1.pdf). Before anybody enters a tank that has recently contained petroleum, the tank should be tested for benzene concentrations (question 1.pdf).
+*   **Emergency Plan:** Master and officers should be familiar with the shipboard emergency plan for enclosed space rescue, and drills should have taken place to test the effectiveness of the shipboard emergency response plan in accordance with company procedures (question 1.pdf).
+*   **Procedures:** The vessel operator should have developed procedures for enclosed space entry (question 1.pdf).
+*   **Defect Reporting:** The Master should provide the Inspector with a list of all open defects entered in the vessel’s defect reporting system (opening meeting.pdf).
+
+==============================
+DATE: 2026-01-25 18:39:16
+TYPE: Checklist / Note
+==============================
+The provided text does not contain a complete safety checklist for risk assessment. However, it does mention elements that should be included:
+
+*   **Helicopter Operations Risk Assessment:** Identify hazards and evaluate risks (probability and severity). Review regularly (question 1.pdf, 2.2.2).
+*   **General Safety Inspections:** Inspect all accessible areas of the ship at appropriate intervals using a checklist (question 1.pdf).
+*   **Pre-transfer checklist:** Checklists developed to specifically address factors that are relevant to the STS operation and the questions are supplementary to those contained in standard pre-transfer checklists, such as the International Safety Guide for Oil Tankers and Terminals (ISGOTT) Ship/Shore Safety Checklist (question.pdf).
+*   **Risk Assessment Review:** Review process prior to starting a task requiring a risk assessment (question 1.pdf, 5.7.7).
+
+Appendix C (question 1.pdf) and Appendix G & L (question.pdf) include example checklists.
+
+==============================
+DATE: 2026-01-25 19:36:02
+TYPE: Checklist / Note
+==============================
+The provided documents do not contain a general safety checklist for risk assessment. However, they do mention specific checklists and risk assessment requirements in certain contexts:
+
+*   **Helicopter Operations:** A checklist is mentioned in Appendix C for helicopter operations (question 1.pdf, 2.2.2).
+*   **General Safety Inspections:** An appropriate checklist should be developed to facilitate safety inspections of all accessible areas of the ship (question 1.pdf).
+*   **STS Operations:** Checklists 1-6 and 6A are mentioned for various stages of Ship-to-Ship (STS) operations (question.pdf).
+*   **Pre-transfer checklist:** question.pdf refers to standard pre-transfer checklists, such as the International Safety Guide for Oil Tankers and Terminals (ISGOTT) Ship/Shore Safety Checklist.
+
+==============================
+DATE: 2026-01-25 19:37:33
+TYPE: Checklist / Note
+==============================
+The vessel operator should have developed a procedure that requires safety inspections of all accessible areas of the ship are conducted at appropriate intervals by the designated Safety Officer, using an appropriate checklist. The checklist should include:
+
+*   Accommodation spaces (including public spaces, sanitary areas, laundries, food store handling spaces, refrigerated spaces, galley, pantries and the hospital): ensuring they are well illuminated, clean, tidy, in a hygienic condition and free of obstruction (question 1.pdf).
+*   Forecastle: Weathertight doors to the forecastle space should be in satisfactory condition and capable of being properly secured. Forecastle spaces should be well illuminated, free of water, and clean and tidy (question 1.pdf).
+*   Main deck areas: Weathertight doors to deck houses should be in a satisfactory condition and capable of being properly secured. Flammable liquids should not be stored in deck houses which were not specifically designed and classified (question 1.pdf).
+*   Cargo pumproom (question 1.pdf).
+*   Identification of hazards and potential hazards to health, safety and the environment in all accessible areas of the vessel (question 1.pdf).
+
+==============================
+DATE: 2026-01-27 01:30:30
+TYPE: Checklist / Note
+==============================
+Here's a safety checklist for enclosed space entry, based on the provided documents:
+
+*   **Permit to Work:** A documented permit to work system should be in place (TMSA KPI 9.1.4, question 1.pdf).
+*   **Enclosed Space Entry Permit:** An enclosed space entry permit should be issued by the Master or a nominated Responsible Person and completed by the personnel entering the space before entry (question 1.pdf).
+*   **Risk Assessment:** A Competent Person, designated by the company’s SMS, should conduct a preliminary risk assessment to identify potential hazards and appropriate safeguards. This should consider previous cargoes, ventilation, structure, coating type, and other relevant factors (question 1.pdf).
+*   **Gas Monitoring:** Persons entering enclosed spaces should have calibrated and tested multi-gas detectors that monitor oxygen, carbon monoxide, and other gases as appropriate (question 1.pdf). If the tank contained petroleum, test for benzene concentrations (question 1.pdf).
+*   **Emergency Plan Familiarity:** The Master and officers should be familiar with the shipboard emergency plan for enclosed space rescue (question 1.pdf).
+*   **Drills:** Enclosed space entry and rescue drills should occur at least once every two months (question 1.pdf).

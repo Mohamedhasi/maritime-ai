@@ -22,7 +22,7 @@ load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    print("❌ Error: GEMINI_API_KEY not found in .env.")
+    print(" Error: GEMINI_API_KEY not found in .env.")
     exit()
 
 # --- PATHS ---
@@ -48,7 +48,7 @@ MIN_IMAGE_SIZE_KB = 15 # Ignore images smaller than 15KB
 if CHECKPOINT_FILE.exists():
     with open(CHECKPOINT_FILE, "r") as f:
         cached_captions = json.load(f)
-    print(f"🔄 Resuming... Loaded {len(cached_captions)} captions.")
+    print(f" Resuming... Loaded {len(cached_captions)} captions.")
 else:
     cached_captions = {}
 
@@ -79,10 +79,10 @@ def caption_image(image_path):
 
         except Exception as e:
             if "429" in str(e):
-                print(f"   ⏳ Rate Limit. Waiting 20s...")
+                print(f"    Rate Limit. Waiting 20s...")
                 time.sleep(20)
             else:
-                print(f"   ⚠️ Error captioning {image_path.name}: {e}")
+                print(f"    Error captioning {image_path.name}: {e}")
                 return "Caption failed"
     return "Caption failed"
 
@@ -99,7 +99,7 @@ def process_excel(file_path):
             text_content += f"\n\n### Sheet: {sheet}\n{markdown_table}"
         return text_content
     except Exception as e:
-        print(f"   ❌ Excel error {file_path.name}: {e}")
+        print(f"    Excel error {file_path.name}: {e}")
         return ""
 
 # --- MAIN PROCESS ---
@@ -108,10 +108,10 @@ def run_ingestion():
     # Updated Filter: Look for PDF AND XLSX
     files = [f for f in DOCS_DIR.iterdir() if f.suffix.lower() in ['.pdf', '.xlsx']]
 
-    print(f"🚀 Starting Smart Ingestion on {len(files)} files...")
+    print(f" Starting Smart Ingestion on {len(files)} files...")
 
     for p in files:
-        print(f"\n📄 Processing: {p.name}...")
+        print(f"\n Processing: {p.name}...")
         
         # --- CASE 1: PDF Files ---
         if p.suffix.lower() == '.pdf':
@@ -142,9 +142,9 @@ def run_ingestion():
                         meta = {"source": p.name, "path": str(img_path), "type": "image", "page": i+1}
                         all_docs.append(Document(page_content="", metadata=meta))
                         saved_count += 1
-                print(f"   ⚡ Extracted {saved_count} meaningful images (Filtered noise)")
+                print(f"    Extracted {saved_count} meaningful images (Filtered noise)")
             except Exception as e:
-                print(f"   ❌ Image extraction error: {e}")
+                print(f"    Image extraction error: {e}")
 
             # 2. Extract Text
             try:
@@ -153,17 +153,17 @@ def run_ingestion():
                 if text.strip():
                     all_docs.append(Document(page_content=text, metadata={"source": p.name, "path": str(p), "type": "text"}))
             except Exception as e:
-                print(f"   ❌ Text extraction error: {e}")
+                print(f"    Text extraction error: {e}")
 
         # --- CASE 2: Excel Files (New!) ---
         elif p.suffix.lower() == '.xlsx':
             excel_text = process_excel(p)
             if excel_text:
                 all_docs.append(Document(page_content=excel_text, metadata={"source": p.name, "path": str(p), "type": "text"}))
-                print(f"   📊 Processed Excel file.")
+                print(f"    Processed Excel file.")
 
     # --- INDEXING ---
-    print(f"\n👁️ Processing & Captioning {len([d for d in all_docs if d.metadata.get('type') == 'image'])} images...")
+    print(f"\n Processing & Captioning {len([d for d in all_docs if d.metadata.get('type') == 'image'])} images...")
     
     final_texts = []
     final_metadatas = []
@@ -190,7 +190,7 @@ def run_ingestion():
         final_metadatas.append(img.metadata)
 
     # Save to Chroma & BM25
-    print("\n💾 Saving Indexes locally...")
+    print("\n Saving Indexes locally...")
     embedder = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
     
     # Delete old DB to prevent duplicates
@@ -204,7 +204,7 @@ def run_ingestion():
     with open(BM25_PATH, "wb") as f: pickle.dump(BM25Okapi(tokenized), f)
     with open(CORPUS_PATH, "wb") as f: pickle.dump({"texts": final_texts, "metadatas": final_metadatas}, f)
 
-    print("✅ Ingestion Complete! Excel files included & Icons filtered.")
+    print(" Ingestion Complete! Excel files included & Icons filtered.")
 
 if __name__ == "__main__":
     run_ingestion()

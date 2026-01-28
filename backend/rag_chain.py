@@ -45,18 +45,28 @@ def retriever_lc_wrapper(query: str, k: int = 10) -> List[LCDocument]:
         docs.append(LCDocument(page_content=h["text"], metadata=h["metadata"]))
     return docs
 
-# --- 3. Contextualization Chain (Task 3: Context Switching) ---
-# This chain rewrites the user's question based on history BEFORE retrieval.
-context_system_prompt = """Given a chat history and the latest user question 
-which might reference context in the chat history, formulate a standalone question 
-which can be understood without the chat history. 
-Do NOT answer the question, just reformulate it if needed and otherwise return it as is."""
+# backend/rag_chain.py
+
+# ... (keep existing imports) ...
+
+# --- 3. Contextualization Chain (STRICTER PROMPT) ---
+context_system_prompt = """
+You are a query rewriting assistant. Your job is to interpret the user's latest question based on the chat history.
+
+RULES:
+1. If the user's question contains pronouns like "it", "they", "that", "this", "these", "those" referring to a previous topic, REWRITE the question to be standalone.
+2. If the user's question is INCOMPLETE (e.g., "What about the second one?"), REWRITE it to include the missing context.
+3. CRITICAL: If the user's question is a NEW TOPIC or fully STANDALONE (e.g., "Show me the hull diagram", "Draft an email"), RETURN IT EXACTLY AS IS. DO NOT CHANGE IT.
+4. Do NOT answer the question. Just rewrite it or return it raw.
+"""
 
 context_prompt = ChatPromptTemplate.from_messages([
     ("system", context_system_prompt),
     MessagesPlaceholder("chat_history"),
     ("human", "{input}"),
 ])
+
+# ... (rest of the file remains the same) ...
 
 # This mini-chain takes input+history and outputs a String (the new query)
 context_chain = context_prompt | llm | StrOutputParser()

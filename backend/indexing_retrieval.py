@@ -182,7 +182,7 @@ corpus_metadatas: List[Dict[str, Any]] = []
 def initialize_retriever(chroma_dir: str = str(CHROMA_DIR)):
     """Loads indexes and initializes retriever components from disk."""
     global vector_db_client, bm25_index, cross_encoder_model, corpus_texts, corpus_metadatas
-    print("\n🔍 Initializing retriever components from disk...")
+    print("\n Initializing retriever components from disk...")
     success = True
 
     # Load Corpus Data first (needed for BM25 and lookups)
