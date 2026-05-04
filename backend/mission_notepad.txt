@@ -83,3 +83,16 @@ Here's a safety checklist for enclosed space entry, based on the provided docume
 *   **Gas Monitoring:** Persons entering enclosed spaces should have calibrated and tested multi-gas detectors that monitor oxygen, carbon monoxide, and other gases as appropriate (question 1.pdf). If the tank contained petroleum, test for benzene concentrations (question 1.pdf).
 *   **Emergency Plan Familiarity:** The Master and officers should be familiar with the shipboard emergency plan for enclosed space rescue (question 1.pdf).
 *   **Drills:** Enclosed space entry and rescue drills should occur at least once every two months (question 1.pdf).
+
+==============================
+DATE: 2026-04-20 10:53:25
+TYPE: Checklist / Note
+==============================
+Here's a safety checklist for enclosed space entry, based on the provided documents:
+
+*   **Permit to Work:** A documented permit to work system should be in place (question 1.pdf).
+*   **Enclosed Space Entry Permit:** An enclosed space entry permit should be issued by the Master or a nominated Responsible Person and completed by the personnel who are to enter the space before they enter (question 1.pdf).
+*   **Risk Assessment:** A Competent Person, designated by the company’s SMS, should conduct a preliminary risk assessment to identify the potential hazards and appropriate safeguards. This should take into account previous cargoes carried, the ventilation, structure, coating type and other relevant factors (question 1.pdf).
+*   **Gas Monitoring:** Persons entering enclosed spaces should be provided with calibrated and tested multi-gas detectors that monitor the levels of oxygen, carbon monoxide and other gases as appropriate (question 1.pdf). Before anybody enters a tank that has recently contained petroleum, the tank should be tested for benzene concentrations (question 1.pdf).
+*   **Emergency Plan Familiarity:** Master and officers should be familiar with the shipboard emergency plan for enclosed space rescue (question 1.pdf).
+*   **Drills:** Crew members with enclosed space entry or rescue responsibilities shall participate in an enclosed space entry and rescue drill to be held onboard the ship at least once every two months (question 1.pdf).
